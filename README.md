@@ -47,6 +47,10 @@ Communities and centrality: run Louvain and PageRank on the `BUYS_FROM` relation
 - Directors are personal data: keep them out of any public instance or output.
 - The chat runs in a read transaction behind a query guard; use a read-only database user when you can.
 
+## Contact
+
+Built by **AVApmo**. For more information: [contact@avapmo.com](mailto:contact@avapmo.com).
+
 ## Licence
 
 MIT, see `LICENSE`. Data: DECP and BODACC are French open data (Licence Ouverte / Etalab).
