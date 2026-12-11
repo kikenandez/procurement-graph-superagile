@@ -47,9 +47,13 @@ Communities and centrality: run Louvain and PageRank on the `BUYS_FROM` relation
 - Directors are personal data: keep them out of any public instance or output.
 - The chat runs in a read transaction behind a query guard; use a read-only database user when you can.
 
-## Contact
+## Who is behind this
 
-Built by **AVApmo**. For more information: [contact@avapmo.com](mailto:contact@avapmo.com).
+Built by **[AVApmo](https://adp.avapmo.com)**. AVApmo designs and builds solutions and AI agents for companies, including agents that run inside a company's own environment when it can't open access to outside services. It also trains and supports teams that want to work this way.
+
+AVApmo's method is **ADP (Agentic Development Protocol)**: a person sets the intention and the limits, and several AI agents with clear roles build, operate and present. This repository is an example of that approach in a 2-hour test. ADP itself was still being rolled in during the build and is not included here.
+
+For more information: [contact@avapmo.com](mailto:contact@avapmo.com).
 
 ## Licence
 
