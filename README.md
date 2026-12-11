@@ -15,6 +15,7 @@ It was built in a 2-hour hackathon by one person working in **intention mode** (
 | `procurement-graph/` | Build CSVs from the DECP parquet (DuckDB), load them into Neo4j, Cypher queries, Leaflet map. Optional enrichment with directors (API Recherche d'entreprises) and legal events (BODACC). See its README. |
 | `dashboard/` | Read-only company dashboard + chat (question → read-only Cypher). Runs locally with a free Ollama model, or with a hosted model. See its README. |
 | `render.yaml` | Render Blueprint to deploy the dashboard on Render's free tier. |
+| `AGENTS.md` | Guide for AI agents: understand the repo, or walk you through rebuilding it step by step. |
 
 ## Quick start
 
