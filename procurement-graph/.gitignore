@@ -1,0 +1,9 @@
+.venv/
+out/
+__pycache__/
+.env
+.env.*
+*.pem
+*.key
+*credentials*.txt
+Neo4j-*.txt

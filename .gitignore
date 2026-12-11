@@ -1,0 +1,10 @@
+.DS_Store
+.venv/
+__pycache__/
+out/
+.env
+.env.*
+*.pem
+*.key
+*credentials*.txt
+Neo4j-*.txt

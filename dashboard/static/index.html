@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Procurement company dashboard</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="anonymous">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.6/dist/chart.umd.min.js" integrity="sha384-Sse/HDqcypGpyTDpvZOJNnG0TT3feGQUkF9H+mnRvic+LjR+K1NhTt8f51KIQ3v3" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">Public procurement <span>· Occitanie DECP 2023+</span></div>
+  <div class="search">
+    <input id="q" type="search" autocomplete="off" placeholder="Search a company by name or SIREN">
+    <ul id="results" role="listbox" hidden></ul>
+  </div>
+  <button id="chat-open" class="btn">Ask the graph</button>
+</header>
+
+<aside id="chat" hidden>
+  <div class="chat-head">
+    <div><b>Ask the graph</b><div class="sub" id="chat-model"></div></div>
+    <button id="chat-close" class="x" aria-label="Close">×</button>
+  </div>
+  <div id="chat-log">
+    <div class="msg hint">Ask in English or French. The question becomes a read-only Cypher query; you see the query, the rows and a short answer.
+      <ul class="examples">
+        <li>Which companies won the most single-bid contracts above 1 M€?</li>
+        <li>Top 10 buyers by total spend in Haute-Garonne (31)</li>
+        <li>Who are the main buyers of this company?</li>
+      </ul></div>
+  </div>
+  <form id="chat-form">
+    <textarea id="chat-q" rows="2" maxlength="500" placeholder="Ask a question about the data"></textarea>
+    <button class="btn primary" type="submit">Ask</button>
+  </form>
+</aside>
+
+<main id="empty" class="empty">
+  <h1>Pick a company</h1>
+  <p>Search by name or SIREN to see what it wins, from whom, where, and how it sits in the graph.</p>
+</main>
+
+<main id="dash" hidden>
+  <section class="card head">
+    <div>
+      <h1 id="c-name"></h1>
+      <div id="c-meta" class="meta"></div>
+      <div id="c-sector" class="meta"></div>
+    </div>
+    <div id="c-graph" class="graphbox"></div>
+  </section>
+
+  <section id="kpis" class="kpis"></section>
+
+  <section class="grid two">
+    <div class="card">
+      <h2>Amount won per month</h2>
+      <p class="sub">Contract amount split between co-holders, by notification month</p>
+      <div class="chart"><canvas id="ch-timeline"></canvas></div>
+    </div>
+    <div class="card">
+      <h2>Top buyers by amount</h2>
+      <p class="sub" id="buyers-sub"></p>
+      <div class="chart"><canvas id="ch-buyers"></canvas></div>
+    </div>
+  </section>
+
+  <section class="grid two">
+    <div class="card">
+      <h2>Sites and buyers</h2>
+      <p class="sub"><span class="dot site"></span>company site <span class="dot buyer"></span>buyer (size = amount) — lines link the head office to buyers</p>
+      <div id="map"></div>
+    </div>
+    <div class="card">
+      <h2>What it sells (CPV division)</h2>
+      <p class="sub">Amount won per CPV division, with an example contract</p>
+      <div id="cpv" class="bars"></div>
+      <h2 class="mt">Contract type and procedure</h2>
+      <div class="grid two tight">
+        <div id="types" class="bars"></div>
+        <div id="procs" class="bars"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="grid two">
+    <div class="card">
+      <h2>Often wins together with</h2>
+      <p class="sub">Companies co-holding the same contracts</p>
+      <ul id="cowin" class="list"></ul>
+    </div>
+    <div class="card">
+      <h2>Same community</h2>
+      <p class="sub" id="peers-sub">Companies in the same graph community, by PageRank</p>
+      <ul id="peers" class="list"></ul>
+    </div>
+  </section>
+
+  <section class="grid two">
+    <div class="card">
+      <h2>Directors</h2>
+      <p class="sub">People and holding companies that direct it, and what else they direct</p>
+      <ul id="directors" class="list"></ul>
+      <div id="directed-wrap" hidden><h2 class="mt">This company directs</h2><ul id="directed" class="list"></ul></div>
+    </div>
+    <div class="card">
+      <h2>Legal events (BODACC)</h2>
+      <p class="sub">Insolvency, sales, changes; newest first</p>
+      <ul id="events" class="list events"></ul>
+      <div id="transfers-wrap" hidden><h2 class="mt">Business transfers</h2><ul id="transfers" class="list"></ul></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="row">
+      <h2>Largest contracts</h2>
+      <label class="toggle"><input type="checkbox" id="only-single"> single-bid only</label>
+    </div>
+    <div class="tablewrap"><table id="contracts"><thead><tr>
+      <th>Date</th><th>Buyer</th><th>Object</th><th>Type</th><th class="num">Offers</th><th class="num">Share won</th><th class="num">km</th>
+    </tr></thead><tbody></tbody></table></div>
+    <p class="sub" id="contracts-note"></p>
+  </section>
+</main>
+
+<div id="toast" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>
